@@ -27,7 +27,70 @@
 6. Component는 HTML을 반환하는 함수이다.
     - component를 작성할 때마다 `import React from 'react'` 써야 함~ 그렇지 않으면 React는 jsx가 있는 component를 사용하는 것을 이해하지 못함
     - component 이름은 대문자로 시작해야 함
-    - 한 번에 하나의 component만 rendering할 수 있다.
+    - 한 번에 하나의 component만 rendering할 수 있다. component 안에 또 component를 넣는 건 됨
+7. JSX에서 이해해야 할 것: Component에 정보를 보낼 수 있다.
+8. [#2.1 Reusable Components with JSX + Props](https://github.com/soheekimdev/movie_app/commit/8789e37fd4ba6199207447eb690ae1e6ccb25cb8)
+
+    ```
+    import React from 'react';
+
+    ////아래 두 개는 결과가 똑같다.
+
+    //첫 번째 방법
+    function Fruit1(props) {
+      return <h2>I like {props.fav}, {props.second}, and {props.third}.</h2>
+    }
+
+    function App1() {
+      return (
+        <div className="App">
+          <h1>Hello</h1>
+          <Fruit1 fav="strawberry" second="korean melon" third="banana" />
+        </div>
+      );
+    }
+
+    //두 번째 방법
+    function Fruit2({ fav, second, third }) {
+      return <h2>I like {fav}, {second}, and {third}.</h2>
+    }
+
+    function App2() {
+      return (
+        <div className="App">
+          <h1>Hello</h1>
+          <Fruit2 fav="strawberry" second="korean melon" third="banana" />
+        </div>
+      );
+    }
+
+
+    ////컴포넌트 재활용하기
+    function Fruit3({ fav }) {
+      return <h2>I like {fav}.</h2>
+    }
+    
+    function App3() {
+      return (
+        <div className="App">
+          <h1>Hello</h1>
+          <Fruit3 fav="strawberry" />
+          <Fruit3 fav="korean melon" />
+          <Fruit3 fav="banana" />
+        </div>
+      );
+    }
+    
+    
+    export default App3;
+    ```
+9. [PropTypes와 함께 하는 타입 확인](https://ko.reactjs.org/docs/typechecking-with-proptypes.html)
+10. setState를 호출할 떼미디 react는 새로운 state와 함께 render function을 호출한다. (중요)
+11. Component Life Cycle
+    1. Mounting
+        1. constructor(): component가 mount될 때, component가 screen에 표시될 때, component가 나의 website에 갈 때, constructor를 호출함.
+        2. render(): 그 다음에! render().
+        3. componentDidMount(): component가 render할 때 componentDidMount의 순서가 온다,,, "이봐 이 component는 처음 render됐어" 이런 걸 알려줌..
 
 
 
