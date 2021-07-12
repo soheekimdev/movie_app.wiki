@@ -22,7 +22,12 @@
     - React는 내가 만든 application을 저 index.html div 사이에 넣는 역할을 한다~
     - src/index.js 의 `ReactDom.render ... document.getElementById('root') ...` 에서도 이 구조를 확인할 수 있다.
     - 이게 바로 React가 빠른 이유이다. React는 처음부터 내가 만든 App을 html에 넣지 않는다. 처음에는 빈 html을 불러오고 그 다음에 내가 만든 Application(컴포넌트)을 밀어넣는다. html을 유동적으로 추가하거나 제거한다.
-5. 
+    - [React and the Virtual DOM(virtual document object medel)](https://www.youtube.com/watch?v=BYbgopx44vo)
+5. JSX는 react에서 나온 매우 custom한 유일한 개념
+6. Component는 HTML을 반환하는 함수이다.
+    - component를 작성할 때마다 `import React from 'react'` 써야 함~ 그렇지 않으면 React는 jsx가 있는 component를 사용하는 것을 이해하지 못함
+    - component 이름은 대문자로 시작해야 함
+    - 한 번에 하나의 component만 rendering할 수 있다.
 
 
 
