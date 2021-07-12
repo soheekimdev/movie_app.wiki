@@ -86,11 +86,17 @@
     ```
 9. [PropTypes와 함께 하는 타입 확인](https://ko.reactjs.org/docs/typechecking-with-proptypes.html)
 10. setState를 호출할 떼미디 react는 새로운 state와 함께 render function을 호출한다. (중요)
-11. Component Life Cycle
+11. [#3.2 Component Life Cycle]()
+    - [React.Component](https://ko.reactjs.org/docs/react-component.html)
     1. Mounting
-        1. constructor(): component가 mount될 때, component가 screen에 표시될 때, component가 나의 website에 갈 때, constructor를 호출함.
-        2. render(): 그 다음에! render().
-        3. componentDidMount(): component가 render할 때 componentDidMount의 순서가 온다,,, "이봐 이 component는 처음 render됐어" 이런 걸 알려줌..
-
-
+        - constructor(): component가 mount될 때, component가 screen에 표시될 때, component가 나의 website에 갈 때, constructor를 호출함.
+        - render(): 그 다음에! render().
+        - componentDidMount(): component가 render되고 나면 componentDidMount의 순서가 온다,,, "이봐 이 component는 처음 render됐어" 이런 걸 알려줌..
+    2. Updating
+        - 내가 만든 기능들로 인해 페이지가 다시 렌더되는 것이 업데이트다~ 예를 들면 setState를 호출할 때~
+        - render(): 업데이트 되면 한 번 더!
+        - componentDidUpdate(): 예제에서 'add'또는 'minus' 버튼을 클릭하면 console창에 "render", "componentDidUpdate"가 띄워지는 걸 확인할 수 있다~
+    3. Unmounting
+        - component가 죽을 때(다른 페이지로 갈 때처럼)
+        - componentWillUnmount()
 
