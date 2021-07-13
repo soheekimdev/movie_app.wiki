@@ -182,6 +182,10 @@
         - home/introduction에서는 home과 introduction의 내용이 동시에 출력된다. 이것이 라우터가 작동하는 방식이기 때문.
         - 리액트가 해석하기에 home, /introduction 모두 match되기 때문에 둘 다 출력하는 것. 'home이 있네? 출력해야지~ introduction도 있네? 출력해야지~' => 두 개 다 출력됨.
         - Route component에 `exact={true}`를 추가하면 정확히 해당 path만 출력한다는 뜻.
-
-
-
+21. [#6.2 Building the Navigation](https://github.com/soheekimdev/movie_app/commit/289adc9dd90df4bcffbe3829068c32d25095dccb)
+    - Navigation component에 `<a href="/">Home</a>` 이런 식으로 적으면 페이지가 새로고침 된다. 왜냐하면 이건 html 문법이기 때문에 리액트는 죽고 새로고침.
+    - 그래서 href 대신에 Link를 쓴다. Link는 이전에 설치한 패키지인 react-router-dom의 컴포넌트임.
+    - `<Link to="/">Home</Link>` 이렇게 변경하면 더이상 페이지를 새로고침하지 않으면서 원하는 화면으로 이동할 수 있다.
+    - 주의할 점은, Link는 Router 밖에서 쓸 수 없다. (예제에서는 `<HashRouter>...</HashRouter>` 안에서만 써야 한다는 뜻)
+    - 모든 걸 라우터 안에서 써야 한다는 건 아니다. 예를 들면 footer는 `<HashRouter>...</HashRouter>` 밖에 있어도 된다. 하지만 Link를 쓴다면 그건 Router 안에 있어야 함.
+    - BrowserRouter와 HashRouter는 기호에 따라 선택해서 사용. HashRouter는 path에 #가 추가됨. BrowserRouter는 github pages에 정확히 설정하기가 까다로움.
