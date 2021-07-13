@@ -86,7 +86,7 @@
     ```
 9. [PropTypes와 함께 하는 타입 확인](https://ko.reactjs.org/docs/typechecking-with-proptypes.html)
 10. setState를 호출할 떼미디 react는 새로운 state와 함께 render function을 호출한다. (중요)
-11. [#3.2 Component Life Cycle]()
+11. [#3.2 Component Life Cycle](https://github.com/soheekimdev/movie_app/commit/e400d7c340d3450d816e9cd22eb65bbc3b063cdd)
     - [React.Component](https://ko.reactjs.org/docs/react-component.html)
     1. Mounting
         - constructor(): component가 mount될 때, component가 screen에 표시될 때, component가 나의 website에 갈 때, constructor를 호출함.
@@ -99,4 +99,32 @@
     3. Unmounting
         - component가 죽을 때(다른 페이지로 갈 때처럼)
         - componentWillUnmount()
+12. JavaScript ES6 기능 활용 ([#3.3 Planning the Movie Component](https://github.com/soheekimdev/movie_app/commit/7e91c0e5d434966e3a70de0651994ac0bc275412))
+    ```
+    import React from 'react';
+
+    class App extends React.Component {
+      state = {
+        isLoading: true
+      };
+
+
+    render() {
+        return <div>{this.state.isLoading ? "Loading..." : "We are ready"}</div>;
+      }
+
+    //위와 아래는 결과가 같음
+
+    render() {
+        const { isLoading } = this.state;  //Get me isLoading from the state.
+        return <div>{isLoading ? "Loading..." : "We are ready"}</div>;
+      }
+
+
+    export default App;
+    ```
+13. 하고 싶은 건: componentDidMount에서 data를 fetch. 그리고 API로부터 data fetching이 완료되면 "we are ready" 대신에 movie를 render하고 map을 만들고 다시 movie를 render하는 것.
+14. 미래에 쓰고자 하는 state를 미리 선언하지 않아도 된다. (state 변수에 미리 나중에 추가될 array 같은 걸 빈 array로 만들어 놓는 등) 필수 아님. `this.setState({...})` ← 여기 `...`에 미리 정의하지 않은 새로운 state가 추가되어도 오류 안 난다.
+15. 
+
 
