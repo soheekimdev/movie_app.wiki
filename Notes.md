@@ -148,10 +148,11 @@
     
     좀 쉬고 와서 다시 보니까 알 것 같기도..
 18. [React 실행오류 Cannot read property 'map' of undefined](https://devbirdfeet.tistory.com/47)
-19. `npm i gh-pages`: gh-pages는 내 웹사이트를 github의 github page 도메인에 나타나게 해준다.
-    - 위 코드로 인스톨하고 package.json 파일에 다음 코드 추가: `"homepage": "https://soheekimdev.github.io/movie_app"` (모두 소문자여야 함)
-    - package.json "scripts"에 다음 코드도 추가: `"deploy": "gh-pages -d build"`
-        - gh-pages를 호출하고 build 폴더를 업로드한다.
+19. [#5.0 Deploying to Github Pages](https://github.com/soheekimdev/movie_app/commit/142ff1846dfc2f31537a3a0502a55965a88c7e1e)
+    - `npm i gh-pages`: gh-pages는 내 웹사이트를 github의 github page 도메인에 나타나게 해준다.
+        - 위 코드로 인스톨하고 package.json 파일에 다음 코드 추가: `"homepage": "https://soheekimdev.github.io/movie_app"` (모두 소문자여야 함)
+        - package.json "scripts"에 다음 코드도 추가: `"deploy": "gh-pages -d build"`
+    - gh-pages를 호출하고 build 폴더를 업로드한다.
     - 또 추가: `"predeploy": "npm run build"`
         - `npm run build`는 명령어.
         - 우리가 deploy를 호출할 때마다 npm은 알아서 predeploy를 먼저 호출할 것.
@@ -162,4 +163,14 @@
         - deploy가 하는 일은 gh-pages를 호출하고 build folder를 업로드함(어디에..?)
     - 이제 터미널에 `npm run deploy` 입력!
         - build folder 생성된 것 확인할 수 있음.
+    - 그리고 [https://soheekimdev.github.io/movie_app](https://soheekimdev.github.io/movie_app)로 이동하면!!!! 두둥 내가 만든 앱을 온라인에서 확인할 수 있음!!! 사람들이 github.io로 페이지 만든 거 이렇게 한 거군...
+    - page title은 public/index.html에서 수정하면 댐.
+        - 수정한 것은 바로 반영되지 않음. deploy를 다시 해야 함.
+    - 요약
+        1. gh-pages 설치: `npm i gh-pages`
+        2. package.json에 homepage 추가: `"homepage": "username.github.io/projectname"` 소문자 사용 불가
+        3. package.json에 명령어 2개 추가: `"deploy": "gh-pages -d build"`, `"predeploy": "npm run build"`
+            - deploy: build folder를 업로드함. (build 폴더를 얻는 방법은 np run build를 실행시키는 것임)
+            - predeploy: deploy를 호출하면 자동으로 실행됨. pre 뒤의 이름이 같아야 함.
+        4. 끝! homepage url로 이동하면 확인 가능!
 
