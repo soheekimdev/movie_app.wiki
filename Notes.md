@@ -173,4 +173,15 @@
             - deploy: build folder를 업로드함. (build 폴더를 얻는 방법은 np run build를 실행시키는 것임)
             - predeploy: deploy를 호출하면 자동으로 실행됨. pre 뒤의 이름이 같아야 함.
         4. 끝! homepage url로 이동하면 확인 가능!
+20. router는 url을 가져다가 확인하고 명령된 컴포넌트를 불러온다.
+    - Route component의 중요한 props 두 개. rendering할 screen과 무엇을 할지
+    - `<Route path="/about" component={About} />`: about.js로 들어가서 그 안의 내용을 보여줘
+        - `/about`은 `{About}`과 이름이 같을 필요는 없다.
+    - localhost url에서 맨 뒤에 `/about` path 추가하면 페이지 이동된다.
+    - `/home` 과 `/home/introduction` 처럼 중첩된 path
+        - home/introduction에서는 home과 introduction의 내용이 동시에 출력된다. 이것이 라우터가 작동하는 방식이기 때문.
+        - 리액트가 해석하기에 home, /introduction 모두 match되기 때문에 둘 다 출력하는 것. 'home이 있네? 출력해야지~ introduction도 있네? 출력해야지~' => 두 개 다 출력됨.
+        - Route component에 `exact={true}`를 추가하면 정확히 해당 path만 출력한다는 뜻.
+
+
 
