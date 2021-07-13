@@ -129,5 +129,37 @@
     - 앞에 `async`가 붙은 함수: 이 함수는 비동기야. 기다려.
     - 함수 내부에서 뭘 기다리길 원해? 앞에 `await`가 붙은 단계.
     - [#4.0 Fetching Movies from API]() 예제에서는 'getMovies' 함수를 실행할 때 기다려라, 언제까지? 'axios.get()'이 끝날 때까지.
-16. 
+16. async & awati는 같이 써야 함. 외부에 async, 내부에 await
+17. `const { data: { data: { movies } } } = await axios.get("...");` 자꾸 헷갈리는 부분..
+    ```
+    const movies = await axios.get("...");
+    console.log(movies.data.data.movies);
+    ```
+    위와 아래는 같음
+    ```
+    const { data: { data: { movies } } } = await axios.get("...");
+    console.log(movies);
+    ```
+    `this.setState({ movies: movies });` 와 `this.setState({ movies });`도 같음.. 왜..?
+
+    - 첫 번째 코드에서 `:` 앞의 `movies`는 state의 movies이고, 뒤의 `movies`는 axios의 movies(getMovies 함수 안에 있는 movies)임.. ([전체 코드 보기](https://github.com/soheekimdev/movie_app/commit/ffe31ce41907212fcc6d544c8b7b538e4b4d2624)) 그래도 아직 모르겠음..
+
+    [구조 분해 할당](https://ko.javascript.info/destructuring-assignment)을 알아보자..
+    
+    좀 쉬고 와서 다시 보니까 알 것 같기도..
+18. [React 실행오류 Cannot read property 'map' of undefined](https://devbirdfeet.tistory.com/47)
+19. `npm i gh-pages`: gh-pages는 내 웹사이트를 github의 github page 도메인에 나타나게 해준다.
+    - 위 코드로 인스톨하고 package.json 파일에 다음 코드 추가: `"homepage": "https://soheekimdev.github.io/movie_app"` (모두 소문자여야 함)
+    - package.json "scripts"에 다음 코드도 추가: `"deploy": "gh-pages -d build"`
+        - gh-pages를 호출하고 build 폴더를 업로드한다.
+    - 또 추가: `"predeploy": "npm run build"`
+        - `npm run build`는 명령어.
+        - 우리가 deploy를 호출할 때마다 npm은 알아서 predeploy를 먼저 호출할 것.
+        - predeploy는 npm run build 할 것임.
+        - build는 build script를 호출함.
+        - 그리고 그 script는 나에게 folder를.. 줄 것..(?) 그럼 predeploy는 끝
+    - predeploy가 끝나면 그 다음은 deploy...
+        - deploy가 하는 일은 gh-pages를 호출하고 build folder를 업로드함(어디에..?)
+    - 이제 터미널에 `npm run deploy` 입력!
+        - build folder 생성된 것 확인할 수 있음.
 
