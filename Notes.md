@@ -125,6 +125,9 @@
     ```
 13. 하고 싶은 건: componentDidMount에서 data를 fetch. 그리고 API로부터 data fetching이 완료되면 "we are ready" 대신에 movie를 render하고 map을 만들고 다시 movie를 render하는 것.
 14. 미래에 쓰고자 하는 state를 미리 선언하지 않아도 된다. (state 변수에 미리 나중에 추가될 array 같은 걸 빈 array로 만들어 놓는 등) 필수 아님. `this.setState({...})` ← 여기 `...`에 미리 정의하지 않은 새로운 state가 추가되어도 오류 안 난다.
-15. 
-
+15. `getMovies` function이 로드되는데 시간이 좀 필요하다고 JS에게 말해줘야 함. 기다리라고. → 이럴 때 async & await 사용
+    - 앞에 `async`가 붙은 함수: 이 함수는 비동기야. 기다려.
+    - 함수 내부에서 뭘 기다리길 원해? 앞에 `await`가 붙은 단계.
+    - [#4.0 Fetching Movies from API]() 예제에서는 'getMovies' 함수를 실행할 때 기다려라, 언제까지? 'axios.get()'이 끝날 때까지.
+16. 
 
