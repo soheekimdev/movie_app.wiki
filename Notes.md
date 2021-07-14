@@ -189,3 +189,10 @@
     - 주의할 점은, Link는 Router 밖에서 쓸 수 없다. (예제에서는 `<HashRouter>...</HashRouter>` 안에서만 써야 한다는 뜻)
     - 모든 걸 라우터 안에서 써야 한다는 건 아니다. 예를 들면 footer는 `<HashRouter>...</HashRouter>` 밖에 있어도 된다. 하지만 Link를 쓴다면 그건 Router 안에 있어야 함.
     - BrowserRouter와 HashRouter는 기호에 따라 선택해서 사용. HashRouter는 path에 #가 추가됨. BrowserRouter는 github pages에 정확히 설정하기가 까다로움.
+22. react-router-dom 패키지가 자동으로(내가 설정하지 않아도) 컴포넌트로 전송하는 props가 있음. history, location, match, staticContext. 그리고 이 props를 사용할 수 있음. ([#6.3 Sharing Props Between Routes - 1](https://github.com/soheekimdev/movie_app/commit/65a74aab6d4edcf1968fb9d44da8d9894d71d6a7), [#6.3 Sharing Props Between Routes - 2](https://github.com/soheekimdev/movie_app/commit/3b381b2a7d820bda9a591bcb4974779527d4d303))
+23. [#6.4 Redirecting - 2](https://github.com/soheekimdev/movie_app/commit/da1ddfa262e3e768a27e1caaacbbfd96698b533f)
+    - /home에서 카드 클릭 후 화면 넘어가면 해당 movie의 state가 /movie-detail 페이지로 전달되지만, 그냥 url에 /movie-detail을 쳐서 이동하면 state를 가져올 수 없다. 이걸 handling하기 위해 redirect 사용(url 변경으로 페이지 이동 시 자동으로 유저를 홈으로 데려감)
+    - router가 기본으로 제공하는 history prop을 활용.
+    - 이제 movie-detail로 가는 유일한 방법은 home에서 해당 카드를 클릭했을 때뿐임.
+24. url path에 변수를 넣을 수도 있음. ([#6.4 Redirecting - 3](https://github.com/soheekimdev/movie_app/commit/eed256d7a780ac7d64b4cc55f31715274c8a1057))
+25. 강의 끝!
